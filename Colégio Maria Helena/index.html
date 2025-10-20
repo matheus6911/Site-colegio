@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colégio Maria Helena</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Botão Voltar ao Topo -->
+  <button id="backToTop" class="back-to-top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p>Carregando Colégio Maria Helena</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <img src="logo.png" alt="Colégio Maria Helena" class="logo">
+        <div class="header-text">
+          <h1>Colégio Maria Helena</h1>
+          <p>Educação de qualidade em Pontal do Paraná</p>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <nav>
+    <div class="container">
+      <div class="nav-container">
+        <a href="#sobre"><i class="fas fa-info-circle"></i> Sobre</a>
+        <a href="#cursos"><i class="fas fa-graduation-cap"></i> Cursos</a>
+        <a href="#equipe"><i class="fas fa-users"></i> Equipe</a>
+        <a href="#eventos"><i class="fas fa-calendar-alt"></i> Eventos</a>
+        <a href="#jornal"><i class="fas fa-newspaper"></i> Jornal</a>
+        <a href="#links"><i class="fas fa-laptop"></i> Plataformas</a>
+        <a href="#contato"><i class="fas fa-envelope"></i> Contato</a>
+      </div>
+    </div>
+  </nav>
+  
+  <main class="container">
+    <!-- Alertas Importantes -->
+    <div class="alerts-container">
+      <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i>
+        <span>Inscrições abertas para o ano letivo de 2025! Vagas limitadas.</span>
+        <button class="alert-close">&times;</button>
+      </div>
+      <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>Recesso escolar: 15 a 30 de julho de 2025</span>
+        <button class="alert-close">&times;</button>
+      </div>
+    </div>
+
+    <section id="sobre">
+      <h2>Sobre o Colégio</h2>
+      <p class="section-description">Comprometido com o desenvolvimento integral dos alunos, oferecendo um ambiente seguro e ensino de excelência.</p>
+      
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h3>Missão</h3>
+          <p>Promover educação de qualidade formando cidadãos críticos e éticos.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h3>Visão</h3>
+          <p>Ser referência em educação inovadora e transformadora.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-gem"></i>
+          </div>
+          <h3>Valores</h3>
+          <p>Ética, respeito, inovação e compromisso com a sociedade.</p>
+        </div>
+      </div>
+    </section>
+    
+    <section id="cursos">
+      <h2>Cursos Oferecidos</h2>
+      <div class="courses">
+        <div class="course-card">
+          <div class="course-icon">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3>Ensino Fundamental II</h3>
+          <p>Do 6º ao 9º ano, com base sólida para o Ensino Médio.</p>
+          <button class="course-btn" data-course="fundamental">Saiba Mais</button>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3>Ensino Médio</h3>
+          <p>Preparação completa para vestibulares e ENEM.</p>
+          <button class="course-btn" data-course="medio">Saiba Mais</button>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h3>Ensino Médio Técnico</h3>
+          <p>Formação técnica integrada ao ensino médio.</p>
+          <button class="course-btn" data-course="tecnico">Saiba Mais</button>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <h3>EJA - Educação de Jovens e Adultos</h3>
+          <p>Oportunidade de conclusão dos estudos para jovens e adultos.</p>
+          <button class="course-btn" data-course="eja">Saiba Mais</button>
+        </div>
+      </div>
+    </section>
+    
+    <section id="equipe">
+      <h2>Nossa Equipe</h2>
+      <div class="team">
+        <div class="team-member">
+          <div class="member-photo">
+            <img src="diretor.jpg" alt="Diretora" class="photo-img">
+            <div class="member-overlay">
+              <div class="social-links">
+                <a href="#"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+          <h3>Maria Silva</h3>
+          <p>Diretora</p>
+          <span class="member-experience">15 anos de experiência</span>
+        </div>
+        <div class="team-member">
+          <div class="member-photo">
+            <img src="orientadora.jpg" alt="Orientadora Educacional" class="photo-img">
+            <div class="member-overlay">
+              <div class="social-links">
+                <a href="#"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+          <h3>Carla Oliveira</h3>
+          <p>Orientadora Educacional</p>
+          <span class="member-experience">12 anos de experiência</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="eventos">
+      <h2>Eventos Realizados</h2>
+      <div class="events-timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">
+            <span class="date-day">15</span>
+            <span class="date-month">MAR</span>
+            <span class="date-year">2025</span>
+          </div>
+          <div class="timeline-content">
+            <h3>Feira de Ciências 2025</h3>
+            <p>Nossos alunos apresentaram projetos científicos incríveis, demonstrando criatividade e conhecimento em diversas áreas da ciência.</p>
+            <div class="event-tags">
+              <span class="event-tag">Ciências</span>
+              <span class="event-tag">Projetos</span>
+              <span class="event-tag">Apresentação</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-date">
+            <span class="date-day">08</span>
+            <span class="date-month">FEV</span>
+            <span class="date-year">2025</span>
+          </div>
+          <div class="timeline-content">
+            <h3>Dia da Família na Escola</h3>
+            <p>Um dia especial de integração entre família e escola, com atividades recreativas, apresentações culturais e muita diversão.</p>
+            <div class="event-tags">
+              <span class="event-tag">Família</span>
+              <span class="event-tag">Integração</span>
+              <span class="event-tag">Cultural</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-date">
+            <span class="date-day">25</span>
+            <span class="date-month">JAN</span>
+            <span class="date-year">2025</span>
+          </div>
+          <div class="timeline-content">
+            <h3>Olimpíada Esportiva Interna</h3>
+            <p>Competições esportivas entre as turmas, promovendo espírito esportivo, trabalho em equipe e hábitos saudáveis.</p>
+            <div class="event-tags">
+              <span class="event-tag">Esportes</span>
+              <span class="event-tag">Competição</span>
+              <span class="event-tag">Saúde</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jornal">
+      <h2>Jornal da Escola</h2>
+      <div class="journal-issues">
+        <div class="journal-issue">
+          <div class="issue-cover">
+            <div class="issue-date">Março 2025</div>
+            <h3>Edição Especial - 25 Anos</h3>
+          </div>
+          <div class="issue-content">
+            <h4>Destaques desta Edição</h4>
+            <ul>
+              <li>Comemoração dos 25 anos do Colégio</li>
+              <li>Entrevista com ex-alunos bem-sucedidos</li>
+              <li>Projetos inovadores dos estudantes</li>
+              <li>Conquistas em olimpíadas científicas</li>
+            </ul>
+            <button class="journal-btn">Ler Edição Completa</button>
+          </div>
+        </div>
+        
+        <div class="journal-issue">
+          <div class="issue-cover">
+            <div class="issue-date">Fevereiro 2025</div>
+            <h3>Volta às Aulas</h3>
+          </div>
+          <div class="issue-content">
+            <h4>Destaques desta Edição</h4>
+            <ul>
+              <li>Novos projetos pedagógicos</li>
+              <li>Calendário de eventos do semestre</li>
+              <li>Dicas de organização para estudos</li>
+              <li>Atividades extracurriculares</li>
+            </ul>
+            <button class="journal-btn">Ler Edição Completa</button>
+          </div>
+        </div>
+        
+        <div class="journal-issue">
+          <div class="issue-cover">
+            <div class="issue-date">Janeiro 2025</div>
+            <h3>Festa Junina</h3>
+          </div>
+          <div class="issue-content">
+            <h4>Destaques desta Edição</h4>
+            <ul>
+              <li>Cobertura da Festa Junina</li>
+              <li>Receitas típicas dos alunos</li>
+              <li>Fotos dos melhores momentos</li>
+              <li>Arrecadação para projetos sociais</li>
+            </ul>
+            <button class="journal-btn">Ler Edição Completa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="links">
+      <h2>Plataformas Educacionais</h2>
+      <div class="platforms">
+        <a href="https://classroom.google.com" target="_blank" class="platform-link">
+          <i class="fab fa-google"></i>
+          Google Classroom
+        </a>
+        <a href="https://kahoot.com" target="_blank" class="platform-link">
+          <i class="fas fa-gamepad"></i>
+          Kahoot
+        </a>
+        <a href="https://pt.khanacademy.org" target="_blank" class="platform-link">
+          <i class="fas fa-laptop-code"></i>
+          Khan Academy
+        </a>
+        <a href="https://quizizz.com" target="_blank" class="platform-link">
+          <i class="fas fa-question-circle"></i>
+          Quizizz
+        </a>
+        <a href="https://br.padlet.com" target="_blank" class="platform-link">
+          <i class="fas fa-sticky-note"></i>
+          Padlet
+        </a>
+        <a href="https://www.geogebra.org" target="_blank" class="platform-link">
+          <i class="fas fa-square-root-alt"></i>
+          GeoGebra
+        </a>
+      </div>
+    </section>
+
+    <section id="depoimentos">
+      <h2>O que dizem sobre nós</h2>
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"O Colégio Maria Helena transformou a educação da minha filha. Professores dedicados e estrutura excelente!"</p>
+          </div>
+          <div class="testimonial-author">
+            <strong>Ana Paula</strong>
+            <span>Mãe de aluna</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"Estudei aqui toda minha vida e hoje sou grato pela base sólida que recebi. Recomendo a todos!"</p>
+          </div>
+          <div class="testimonial-author">
+            <strong>Carlos Eduardo</strong>
+            <span>Ex-aluno</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="contato">
+      <h2>Contato</h2>
+      
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Telefone</h3>
+              <p>(41) 3457-5424</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Endereço</h3>
+              <p>Rua Tamandaré, 405</p>
+              <p>Balneário Shangri-Lá</p>
+              <p>Pontal do Paraná-PR</p>
+              <p>83255-000</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Horário de Funcionamento</h3>
+              <p>Segunda a Sexta: 7h às 18h</p>
+              <p>Sábado: 8h às 12h</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <div id="map"></div>
+          <div class="map-attribution">
+            <p>© OpenStreetMap contributors</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-container">
+        <h3>Envie uma mensagem</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="mensagem">Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn-contact">Enviar Mensagem</button>
+        </form>
+        <p id="statusMessage"></p>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h3>Colégio Maria Helena</h3>
+          <p>Rua Tamandaré, 405 - Balneário Shangri-Lá</p>
+          <p>Pontal do Paraná-PR, 83255-000</p>
+          <p>Telefone: (41) 3457-5424</p>
+        </div>
+        <div class="footer-social">
+          <h4>Siga-nos</h4>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/colegiomariahelenapontalPr/?locale=pt_BR" target="_blank">
+              <i class="fab fa-facebook"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Colégio Maria Helena. Todos os direitos reservados.</p>
+        <div class="footer-links">
+          <a href="#" id="footerPrivacyPolicy">Política de Privacidade</a>
+          <a href="#" id="footerCookiePolicy">Política de Cookies</a>
+          <a href="#">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal para cursos -->
+  <div id="courseModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal para jornal -->
+  <div id="journalModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3 id="journalModalTitle"></h3>
+      <div id="journalModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Banner de Cookies -->
+  <div id="cookieBanner" class="cookie-banner">
+    <div class="cookie-content">
+      <div class="cookie-text">
+        <h3>🍪 Utilizamos Cookies</h3>
+        <p>Este site utiliza cookies para melhorar sua experiência de navegação. Ao continuar navegando, você concorda com nossa <a href="#" id="privacyPolicy">Política de Privacidade</a>.</p>
+      </div>
+      <div class="cookie-buttons">
+        <button id="acceptCookies" class="cookie-btn accept">Aceitar</button>
+        <button id="rejectCookies" class="cookie-btn reject">Recusar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
